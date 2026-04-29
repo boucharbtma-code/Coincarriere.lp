@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Coin Carrière — L'Excellence au Service de vos Équipes de Prestige</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1A2B45;--navy-deep:#0d1b2e;--navy-mid:#162338;
+  --gold:#D4AF37;--gold-lt:#e8c84a;--gold-pale:rgba(212,175,55,.14);
+  --white:#fff;--muted:rgba(255,255,255,.65);--muted2:rgba(255,255,255,.35);
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--navy-deep);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:#ffffff;backdrop-filter:blur(18px);border-bottom:1px solid rgba(212,175,55,.25);transition:padding .35s var(--ease)}
+nav.scrolled{padding:10px 24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.logo-img{height:46px;width:auto;object-fit:contain;transition:height .35s var(--ease)}
+nav.scrolled .logo-img{height:34px}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.05rem;line-height:1.1;transition:font-size .35s var(--ease)}
+nav.scrolled .logo-text{font-size:.9rem}
+.logo-text span{color:var(--gold);font-weight:700}
+.nav-cta{background:var(--gold);color:var(--navy-deep);border:none;border-radius:50px;padding:10px 20px;min-height:40px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.nav-cta:hover{background:var(--gold-lt);transform:translateY(-1px)}
+
+/* HERO */
+#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding-top:70px}
+.hero-vid-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hero-vid-bg iframe{
+  position:absolute;
+  top:50%;left:50%;
+  width:177.78vh; /* 16/9 aspect */
+  height:100vh;
+  min-width:100vw;
+  min-height:56.25vw;
+  transform:translate(-50%,-50%);
+  opacity:.32;
+  border:none;
+  pointer-events:none;
+}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(13,27,46,.75) 0%,rgba(13,27,46,.3) 45%,rgba(13,27,46,.92) 100%)}
+.zellige{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 2L58 17v26L30 58 2 43V17z' fill='none' stroke='%23D4AF37' stroke-width='1'/%3E%3Cpath d='M30 10L50 20v20L30 50 10 40V20z' fill='none' stroke='%23D4AF37' stroke-width='.5'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23D4AF37' opacity='.6'/%3E%3C/svg%3E")}
+.hero-body{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 24px 0;flex:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3);border-radius:50px;padding:5px 16px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0;transform:translateY(16px);animation:riseIn .7s .1s var(--ease) forwards}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.1rem,7vw,3.6rem);font-weight:700;line-height:1.12;color:var(--white);margin-bottom:20px;opacity:0;transform:translateY(20px);animation:riseIn .8s .2s var(--ease) forwards}
+h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,3vw,1.3rem);font-weight:300;color:var(--muted);max-width:520px;line-height:1.7;margin-bottom:32px;opacity:0;transform:translateY(20px);animation:riseIn .8s .3s var(--ease) forwards}
+.btn-gold{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#c9a227,var(--gold-lt),#c9a227);background-size:200% auto;color:var(--navy-deep);border:none;border-radius:50px;padding:16px 36px;min-height:52px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;box-shadow:0 6px 28px rgba(212,175,55,.35);transition:transform .2s,box-shadow .2s,background-position .4s;opacity:0;transform:translateY(20px);animation:riseIn .8s .4s var(--ease) forwards}
+.btn-gold::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shimmer 3s 2s infinite}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(212,175,55,.55)}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+.hero-bottom{position:relative;z-index:3;margin-top:36px;width:100%;display:flex;justify-content:center;opacity:0;transform:translateY(20px);animation:riseIn .9s .5s var(--ease) forwards}
+.hero-bottom img{width:100%;max-width:460px;display:block;border-radius:20px 20px 0 0;filter:drop-shadow(0 -12px 60px rgba(212,175,55,.25))}
+
+/* PROOF */
+#proof{background:var(--navy-mid);padding:44px 24px;text-align:center;border-top:1px solid rgba(212,175,55,.12);border-bottom:1px solid rgba(212,175,55,.12)}
+.stars-row{font-size:1.5rem;color:var(--gold);letter-spacing:3px;margin-bottom:4px}
+.rating{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;margin-bottom:4px}
+.rating b{color:var(--gold)}
+.rating-sub{font-size:.72rem;color:var(--muted);letter-spacing:.06em;margin-bottom:24px}
+.sep{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 28px}
+.metrics{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;margin-bottom:32px}
+.metric{text-align:center}
+.metric-n{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:700;color:var(--gold)}
+.metric-l{font-size:.63rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;line-height:1.4;max-width:88px}
+.ticker-wrap{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ticker{display:flex;gap:28px;align-items:center;width:max-content;animation:tick 24s linear infinite}
+.ticker-item{padding:9px 20px;border-radius:7px;background:rgba(26,43,69,.3);border:1px solid rgba(100,160,255,.2);font-family:'Cormorant Garamond',serif;font-size:.9rem;color:rgba(180,210,255,.8);white-space:nowrap;letter-spacing:.04em;opacity:.6;transition:opacity .3s,color .3s;cursor:default}
+.ticker-item:hover{opacity:1}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* PROCESS */
+#process{background:var(--navy-deep);padding:80px 0;position:relative;overflow:hidden}
+.proc-bg{position:absolute;inset:0;opacity:.025;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 1L43 12v20L22 43 1 32V12z' fill='none' stroke='%23D4AF37' stroke-width='.7'/%3E%3C/svg%3E")}
+.kicker{display:flex;align-items:center;justify-content:center;gap:10px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.kicker::before,.kicker::after{content:'';width:34px;height:1px;background:rgba(212,175,55,.4)}
+.section-h{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,5.5vw,2.8rem);font-weight:700;text-align:center;color:var(--white);margin-bottom:60px;line-height:1.2}
+.proc-layout{display:flex;align-items:flex-start;gap:0;max-width:1100px;margin:0 auto;padding:0 40px}
+.proc-video-col{width:42%;flex-shrink:0;position:sticky;top:100px;padding-right:60px;height:fit-content}
+
+/* Demo video via iframe Streamable */
+.proc-phone-wrap{
+  border-radius:28px;overflow:hidden;
+  border:2px solid rgba(212,175,55,.35);
+  box-shadow:0 0 0 7px rgba(22,35,56,.9),0 0 0 8px rgba(212,175,55,.1),0 28px 72px rgba(0,0,0,.55);
+  position:relative;
+  aspect-ratio:9/16;
+  background:var(--navy-deep);
+}
+.proc-phone-wrap::before{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:72px;height:18px;border-radius:9px;background:var(--navy-deep);z-index:2;pointer-events:none}
+.proc-phone-wrap iframe{
+  width:100%;height:100%;border:none;display:block;border-radius:26px;
+  pointer-events:none;
+}
+
+.proc-steps-col{width:58%;padding-left:20px;display:flex;flex-direction:column;gap:0}
+.proc-step{padding:44px 0;border-bottom:1px solid rgba(212,175,55,.08);cursor:pointer;opacity:.45;transition:opacity .4s var(--ease);position:relative}
+.proc-step::before{content:'';position:absolute;left:-20px;top:0;bottom:0;width:2px;background:var(--gold-pale);border-radius:2px;transition:background .4s}
+.proc-step.active{opacity:1}
+.proc-step.active::before{background:var(--gold)}
+.proc-step:last-child{border-bottom:none}
+.step-chip{display:inline-flex;align-items:center;gap:8px;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.step-num-badge{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--gold)}
+.proc-step-title{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3vw,1.6rem);font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.25;transition:color .4s}
+.proc-step.active .proc-step-title{color:var(--gold-lt)}
+.proc-step-desc{font-size:.82rem;color:var(--muted);line-height:1.72;max-width:420px}
+.step-cue{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.68rem;color:rgba(212,175,55,.6);letter-spacing:.06em}
+.step-cue svg{width:14px;height:14px;opacity:.7}
+
+/* FEATURES */
+#features{padding:80px 24px;background:var(--navy-mid)}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:640px;margin:0 auto}
+.feat-card{background:rgba(26,43,69,.7);border:1px solid rgba(212,175,55,.14);border-radius:16px;padding:28px 22px;transition:border-color .3s,box-shadow .3s}
+.feat-card:hover{border-color:rgba(212,175,55,.35);box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.feat-ico{display:inline-flex;margin-bottom:16px;color:var(--white);transition:transform .3s ease-in-out,color .3s ease-in-out,filter .3s ease-in-out;transform-origin:center}
+.feat-card:hover .feat-ico{transform:scale(1.1);color:var(--gold);filter:drop-shadow(0 4px 8px rgba(212,175,55,.35))}
+.feat-ico svg{width:36px;height:36px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.feat-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:var(--white);margin-bottom:8px}
+.feat-desc{font-size:.78rem;color:var(--muted);line-height:1.65}
+
+/* FAQ */
+#faq{padding:80px 24px;background:var(--navy-deep)}
+.faq-intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--muted);text-align:center;max-width:440px;margin:0 auto 40px;line-height:1.65}
+.faq-list{max-width:560px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(212,175,55,.12)}
+.faq-btn{width:100%;background:none;border:none;color:var(--white);display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:14px;cursor:pointer;text-align:left;font-family:'Montserrat',sans-serif;font-weight:600;font-size:.85rem}
+.faq-ico{color:var(--gold);font-size:1.3rem;flex-shrink:0;transition:transform .3s var(--ease)}
+.faq-item.open .faq-ico{transform:rotate(45deg)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .45s var(--ease),padding .3s;font-size:.82rem;color:var(--muted);line-height:1.75}
+.faq-item.open .faq-ans{max-height:200px;padding-bottom:18px}
+
+/* CTA */
+#cta{padding:80px 24px;background:linear-gradient(180deg,var(--navy-mid) 0%,var(--navy-deep) 100%);text-align:center;position:relative;overflow:hidden}
+.cta-zellige{position:absolute;inset:0;opacity:.04;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 2L58 17v26L30 58 2 43V17z' fill='none' stroke='%23D4AF37' stroke-width='1'/%3E%3C/svg%3E")}
+.cta-label{display:inline-block;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.3);border-radius:50px;padding:5px 16px;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.cta-h{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,6vw,2.8rem);font-weight:700;color:var(--white);margin-bottom:14px;line-height:1.2}
+.cta-h span{color:var(--gold)}
+.cta-big{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,4vw,1.7rem);font-weight:700;color:var(--gold);margin-bottom:20px;letter-spacing:.02em}
+.cta-note{font-size:.84rem;color:var(--muted);margin-bottom:36px;line-height:1.7;max-width:420px;margin-left:auto;margin-right:auto}
+.cta-note strong{color:var(--white)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--gold);border:1.5px solid var(--gold);border-radius:50px;padding:15px 30px;min-height:50px;margin-top:14px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .25s,color .25s,transform .2s}
+.btn-outline:hover{background:var(--gold);color:var(--navy-deep);transform:translateY(-2px)}
+.trust-row{margin-top:22px;font-size:.7rem;color:var(--muted2);letter-spacing:.05em}
+.trust-row .s{color:var(--gold)}
+
+footer{background:var(--navy-deep);border-top:1px solid rgba(212,175,55,.1);padding:24px;text-align:center;font-size:.7rem;color:var(--muted2)}
+footer a{color:rgba(212,175,55,.55);text-decoration:none}
+
+.sr{opacity:0;transform:translateY(20px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.sr.visible{opacity:1;transform:translateY(0)}
+@keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:768px){
+  .proc-layout{flex-direction:column;padding:0 20px}
+  .proc-video-col{width:100%;position:static;padding-right:0;margin-bottom:40px}
+  .proc-phone-wrap{max-width:280px;margin:0 auto}
+  .proc-steps-col{width:100%;padding-left:0}
+  .proc-step{padding:30px 0;opacity:1}
+  .proc-step::before{left:-12px}
+  .feat-grid{gap:14px}
+  .feat-card{padding:20px 16px}
+}
+@media(max-width:480px){
+  .feat-grid{grid-template-columns:1fr}
+  nav{padding:12px 16px}
+}
+
+/* CURSEUR PERSONNALISÉ */
+@media(pointer:fine){body,a,button,.proc-step,.feat-card,.faq-btn,.nav-cta,.btn-gold,.btn-outline{cursor:none}}
+#custom-cursor{
+  width:44px;height:44px;
+  background-image:url('https://i.ibb.co/0RwPQk6k/1001038853.jpg');
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  border-radius:50%;
+  position:fixed;pointer-events:none;z-index:99999;
+  left:0;top:0;
+  transform:translate(-50%,-50%);
+  opacity:0;
+  transition:width .2s var(--ease),height .2s var(--ease),opacity .3s,box-shadow .2s;
+  will-change:transform;
+  box-shadow:0 2px 14px rgba(212,175,55,.25);
+}
+#custom-cursor.visible{opacity:1}
+#custom-cursor.hover{width:56px;height:56px;box-shadow:0 4px 24px rgba(212,175,55,.5)}
+@media(pointer:coarse){#custom-cursor{display:none!important}}
+
+
+/* FLÈCHE SCROLL */
+.scroll-down{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);text-align:center;color:white;z-index:10}
+.scroll-down p{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:#ffffff;font-weight:700;margin-top:8px}
+.scroll-down span{display:block;width:20px;height:20px;border-bottom:3.5px solid var(--gold);border-right:3.5px solid var(--gold);transform:rotate(45deg);margin:-10px auto 10px;animation:scroll-anim 2s infinite}
+@keyframes scroll-anim{
+  0%{opacity:0;transform:rotate(45deg) translate(-10px,-10px)}
+  50%{opacity:1}
+  100%{opacity:0;transform:rotate(45deg) translate(10px,10px)}
+}
+</style>
+</head>
+<body>
+<div id="custom-cursor"></div>
+
+<nav id="nav">
+  <a class="logo" href="#"><img class="logo-img" src="https://i.ibb.co/M5fmMJ0Q/IMG-20260429-001306.jpg" alt="Coin Carrière"/></a>
+  <a class="nav-cta" href="https://coincarriere.com" target="_blank" rel="noopener">Essai Gratuit</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-vid-bg">
+    <iframe src="https://streamable.com/e/if3rbv?autoplay=1&muted=1&loop=1&nocontrols=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen scrolling="no"></iframe>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="zellige"></div>
+  <div class="hero-body">
+    <div class="eyebrow"><div class="dot"></div>Hôtellerie &amp; Restauration de Luxe<div class="dot"></div></div>
+    <h1>L'Excellence au Service<br/>de vos <em>Équipes de Prestige</em></h1>
+    <p class="hero-sub">Recrutez vos futurs talents en hôtellerie et restauration de luxe avec une plateforme qui comprend vos exigences.</p>
+    <a class="btn-gold" href="https://coincarriere.com" target="_blank" rel="noopener">✦&nbsp; Démarrer Mon Essai Gratuit</a>
+  </div>
+  <div class="hero-bottom">
+    <img src="https://i.ibb.co/vxSTvPhS/Design-sans-titre-3-1.png" alt="Palace Marocain — CoinCarrière"/>
+  </div>
+  <div class="scroll-down">
+    <span></span>
+    <p>Découvrir la suite</p>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section id="proof">
+  <div class="stars-row">★★★★★</div>
+  <div class="rating"><b>4.9</b>/5 satisfaction recruteurs</div>
+  <div class="rating-sub">Note vérifiée · Mise à jour mensuelle</div>
+  <div class="sep"></div>
+  <div class="metrics">
+    <div class="metric"><div class="metric-n" data-count="451" data-prefix="+">+451</div><div class="metric-l">Établissements de prestige</div></div>
+    <div class="metric"><div class="metric-n">14j</div><div class="metric-l">Essai Premium gratuit</div></div>
+    <div class="metric"><div class="metric-n">5min</div><div class="metric-l">Installation complète</div></div>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <div class="ticker-item">Royal Mansour · Marrakech</div><div class="ticker-item">La Mamounia</div><div class="ticker-item">Four Seasons Marrakech</div><div class="ticker-item">Palais Namaskar</div><div class="ticker-item">Fairmont Taza</div><div class="ticker-item">Sofitel Fès Palais Jamai</div><div class="ticker-item">Ritz-Carlton Rabat</div><div class="ticker-item">Amanjena Resort</div>
+      <div class="ticker-item">Royal Mansour · Marrakech</div><div class="ticker-item">La Mamounia</div><div class="ticker-item">Four Seasons Marrakech</div><div class="ticker-item">Palais Namaskar</div><div class="ticker-item">Fairmont Taza</div><div class="ticker-item">Sofitel Fès Palais Jamai</div><div class="ticker-item">Ritz-Carlton Rabat</div><div class="ticker-item">Amanjena Resort</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="proc-bg"></div>
+  <div class="kicker sr">Notre Méthode</div>
+  <h2 class="section-h sr">Comment ça fonctionne</h2>
+  <div class="proc-layout">
+    <div class="proc-video-col">
+      <div class="proc-phone-wrap">
+        <iframe id="demo-iframe" src="https://streamable.com/e/2wx3oy?autoplay=1&muted=1&loop=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen scrolling="no"></iframe>
+      </div>
+    </div>
+    <div class="proc-steps-col">
+      <div class="proc-step active" data-time="0">
+        <div class="step-chip"><div class="step-num-badge">1</div>Curation</div>
+        <div class="proc-step-title">Curation de l'Excellence</div>
+        <div class="proc-step-desc">Accédez à une base exclusive de profils vérifiés — Maîtres d'hôtel, Chefs de rang, Sommeliers — rigoureusement sélectionnés selon les standards du luxe.</div>
+        <div class="step-cue"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><polygon points="5,3 19,12 5,21"/></svg>Cliquez pour illuminer cette étape</div>
+      </div>
+      <div class="proc-step" data-time="5">
+        <div class="step-chip"><div class="step-num-badge">2</div>Matching</div>
+        <div class="proc-step-title">Matching Intelligent</div>
+        <div class="proc-step-desc">Notre algorithme identifie les candidats dont le savoir-être et les compétences correspondent à l'âme de votre établissement.</div>
+        <div class="step-cue"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><polygon points="5,3 19,12 5,21"/></svg>Cliquez pour illuminer cette étape</div>
+      </div>
+      <div class="proc-step" data-time="13">
+        <div class="step-chip"><div class="step-num-badge">3</div>Connexion</div>
+        <div class="proc-step-title">Connexion Directe</div>
+        <div class="proc-step-desc">Échangez instantanément avec les talents qualifiés et organisez vos entretiens via une interface fluide et intuitive.</div>
+        <div class="step-cue"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><polygon points="5,3 19,12 5,21"/></svg>Cliquez pour illuminer cette étape</div>
+      </div>
+      <div class="proc-step" data-time="19">
+        <div class="step-chip"><div class="step-num-badge">4</div>Confirmation</div>
+        <div class="proc-step-title">Confirmation Immédiate</div>
+        <div class="proc-step-desc">Validez votre embauche en un clic et recevez la notification de succès directement sur votre smartphone.</div>
+        <div class="step-cue"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><polygon points="5,3 19,12 5,21"/></svg>Cliquez pour illuminer cette étape</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="kicker sr">Tout ce dont vous avez besoin</div>
+  <h2 class="section-h sr">Vos outils de recrutement d'élite</h2>
+  <div class="feat-grid">
+    <div class="feat-card sr"><div class="feat-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="feat-title">Pipeline de Talents</div><div class="feat-desc">Accédez à un vivier exclusif de candidats qualifiés pour l'hôtellerie de luxe. Gérez vos candidatures sans effort.</div></div>
+    <div class="feat-card sr"><div class="feat-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><div class="feat-title">Gestion d'Équipe</div><div class="feat-desc">Collaborez entre managers sur les mêmes profils. Optimisez la coordination et le suivi de vos recrutements.</div></div>
+    <div class="feat-card sr"><div class="feat-ico"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div><div class="feat-title">Entretiens Intégrés</div><div class="feat-desc">Planifiez et menez des entretiens vidéo et chat directement sur la plateforme. Simple, fluide, professionnel.</div></div>
+    <div class="feat-card sr"><div class="feat-ico"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="feat-title">Analytics</div><div class="feat-desc">Analysez vos performances de recrutement avec des données détaillées en temps réel. Décidez mieux, plus vite.</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="kicker sr">Expertise &amp; Transparence</div>
+  <h2 class="section-h sr">Questions fréquentes</h2>
+  <p class="faq-intro sr">« L'excellence est dans le détail. Tout ce qu'il faut savoir sur notre sélection de talents. »</p>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-btn">Quelle est la qualité des profils proposés ?<span class="faq-ico">+</span></button><div class="faq-ans">Chaque profil est rigoureusement vérifié : expériences en établissements étoilés, maîtrise des codes du luxe, savoir-être et présentation impeccable.</div></div>
+    <div class="faq-item"><button class="faq-btn">L'essai gratuit est-il sans engagement ?<span class="faq-ico">+</span></button><div class="faq-ans">Oui. 14 jours d'accès Premium total, sans carte bancaire requise, sans engagement. Vous explorez toutes les fonctionnalités librement.</div></div>
+    <div class="faq-item"><button class="faq-btn">Gérez-vous les besoins saisonniers ?<span class="faq-ico">+</span></button><div class="faq-ans">Notre base est segmentée pour extras, CDD et CDI. En haute saison ou pour un événement ponctuel, trouvez les profils adaptés en temps record.</div></div>
+    <div class="faq-item"><button class="faq-btn">Compatible avec nos outils RH existants ?<span class="faq-ico">+</span></button><div class="faq-ans">Oui. Notifications en temps réel et export de données compatible avec vos logiciels et systèmes e-mail, sans friction technique.</div></div>
+    <div class="faq-item"><button class="faq-btn">Nos données sont-elles sécurisées ?<span class="faq-ico">+</span></button><div class="faq-ans">Conformité RGPD totale. Vos données et votre marque employeur sont protégées. Aucune donnée n'est revendue ou partagée.</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-zellige"></div>
+  <div class="cta-label">Offre Limitée</div>
+  <h2 class="cta-h sr">Installation en <span>2 minutes</span>,<br/>aucun frais caché.</h2>
+  <div class="cta-big sr">ESSAYEZ GRATUITEMENT PENDANT 14 JOURS</div>
+  <p class="cta-note sr">Profitez d'un <strong>accès premium offert</strong> pour vos besoins de saison.<br/>Rejoignez les 451+ établissements de prestige qui nous font déjà confiance.</p>
+  <a class="btn-gold" href="https://coincarriere.com" target="_blank" rel="noopener">✦&nbsp; Commencer Mon Essai Gratuit</a><br/>
+  <a class="btn-outline" href="https://coincarriere.com" target="_blank" rel="noopener">Accéder à Mon Tableau de Bord →</a>
+  <div class="trust-row"><span class="s">★★★★★</span>&nbsp; 4.9/5 &nbsp;·&nbsp; 451 établissements &nbsp;·&nbsp; Essai 14 jours gratuit &nbsp;·&nbsp; Sans engagement</div>
+</section>
+
+<footer>
+  <div style="margin-bottom:7px;font-family:'Playfair Display',serif;color:rgba(212,175,55,.55);font-size:.82rem;">Coin CARRIÈRE &nbsp;·&nbsp; La Formation, l'Emploi, l'Avenir</div>
+  <a href="https://coincarriere.com" target="_blank">coincarriere.com</a> &nbsp;·&nbsp; Conforme RGPD &nbsp;·&nbsp; © 2025 CoinCarrière
+</footer>
+
+<script>
+// Nav shrink
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60),{passive:true});
+
+// Scroll reveal
+const srObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');srObs.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.sr').forEach(el=>srObs.observe(el));
+
+// Counter
+const counter=document.querySelector('[data-count]');
+if(counter){
+  let started=false;
+  const target=parseInt(counter.dataset.count),prefix=counter.dataset.prefix||'';
+  new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting&&!started){
+      started=true;let cur=0;const step=Math.ceil(target/60);
+      const iv=setInterval(()=>{cur=Math.min(cur+step,target);counter.textContent=prefix+cur;if(cur>=target)clearInterval(iv);},25);
+    }
+  },{threshold:0.5}).observe(counter);
+}
+
+// Process steps — highlight on click + scroll
+const procSteps=document.querySelectorAll('.proc-step');
+procSteps.forEach(step=>{
+  step.addEventListener('click',()=>{
+    procSteps.forEach(s=>s.classList.remove('active'));
+    step.classList.add('active');
+  });
+});
+if(window.innerWidth>768){
+  window.addEventListener('scroll',()=>{
+    let set=false;
+    procSteps.forEach(step=>{
+      const r=step.getBoundingClientRect(),mid=innerHeight*.45;
+      if(r.top<=mid&&r.bottom>=mid&&!set){
+        if(!step.classList.contains('active')){
+          procSteps.forEach(s=>s.classList.remove('active'));
+          step.classList.add('active');
+        }
+        set=true;
+      }
+    });
+  },{passive:true});
+}
+
+// FAQ
+document.querySelectorAll('.faq-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.faq-item'),open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!open)item.classList.add('open');
+  });
+});
+
+// CURSEUR PERSONNALISÉ — suivi fluide avec easing
+(function(){
+  if(window.matchMedia('(pointer:coarse)').matches) return;
+  const el = document.getElementById('custom-cursor');
+  if(!el) return;
+  let mx=window.innerWidth/2, my=window.innerHeight/2;
+  let cx=mx, cy=my;
+  document.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; el.classList.add('visible'); });
+  document.addEventListener('mouseleave', ()=>el.classList.remove('visible'));
+  const interactive = 'a,button,.proc-step,.feat-card,.faq-btn,.nav-cta,.btn-gold,.btn-outline';
+  document.querySelectorAll(interactive).forEach(n=>{
+    n.addEventListener('mouseenter',()=>el.classList.add('hover'));
+    n.addEventListener('mouseleave',()=>el.classList.remove('hover'));
+  });
+  (function loop(){
+    cx += (mx-cx)*0.11;
+    cy += (my-cy)*0.11;
+    el.style.left = cx+'px';
+    el.style.top  = cy+'px';
+    requestAnimationFrame(loop);
+  })();
+})();
+
+</script>
+</body>
+</html>
